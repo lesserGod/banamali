@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banamali &amp; Gitanjali · wedding invitation</title>
+<meta name="claude:search" content="An interactive Assamese wedding e-invitation. A 3D envelope with gamosa borders and a wax seal opens when tapped; the card inside becomes the hero, with hanging 3D Kopou orchids. Scrolling brings in a rotating bell-metal xorai for the wedding, a painted jaapi for the reception and a waving gamosa at the end, with dates, countdown and add-to-calendar buttons. Muted wine, ivory, muga gold and gamosa red; like an animated wedding card website.">
+<meta property="og:title" content="Banamali & Gitanjali · 29–30 January 2027">
+<meta property="og:description" content="You're invited. Tap to open your invitation.">
+<meta property="og:image" content="preview.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500&family=Noto+Serif+Bengali:wght@500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ece4d6;--ink:#3b2e24;--soft:#665443;--muga:#86622f;--muga2:#a8844a;--red:#a9342e;--panel:rgba(253,250,244,.82);--line:rgba(134,98,47,.26);color-scheme:light;--gamosa:none}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{color:var(--ink);font:17px/1.6 Jost,system-ui,sans-serif;overflow-x:clip;background:#e9e0d1}
+body.lock{overflow:hidden;height:100svh}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--muga)}
+.as{font-family:"Noto Serif Bengali",serif}
+a{color:inherit}
+button,.btn{font:500 16px/1 Jost,system-ui,sans-serif;cursor:pointer}
+:focus-visible{outline:2px solid var(--muga);outline-offset:3px}
+#bg{position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 90% at 50% 38%,#f4eee4 0%,#e9e0d1 60%,#dcd0be 100%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
+.gamosa{display:block;height:26px;background:var(--gamosa) repeat-x center/auto 100%;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="lock">
+<div id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+.intro{position:fixed;inset:0;z-index:3;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:max(7vh,28px) 20px max(6vh,28px);cursor:pointer}
+.intro.gone{opacity:0;pointer-events:none;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.fade{text-align:center;transition:opacity .6s,transform .6s}
+.intro.opening .fade{opacity:0;transform:translateY(10px)}
+.i-top p{margin:0;font:italic 500 clamp(20px,4.6vw,28px)/1.2 "Cormorant Garamond",serif;color:var(--muga)}
+.i-top .as{display:block;font-size:15px;color:var(--soft);margin-bottom:6px;font-style:normal}
+.i-top small{display:block;margin-top:6px;font-size:14px;color:var(--soft);opacity:.85}
+.i-bot{display:grid;gap:12px;justify-items:center}
+#open{background:linear-gradient(180deg,#a9342e,#86271f);color:#fbf6ee;border:0;border-radius:999px;padding:15px 30px;min-height:48px;box-shadow:0 10px 26px rgba(90,40,20,.25);animation:pulse 2.6s ease-in-out infinite}
+#open:disabled{opacity:.55;animation:none;cursor:wait}
+#skip{background:none;border:0;color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:10px;min-height:44px;font-size:15px}
+@keyframes pulse{50%{transform:scale(1.04)}}
+</style>
+<div class="intro" id="intro">
+  <div class="i-top fade"><span class="as">শুভ বিবাহ</span><p id="hi">You're invited</p><small id="load">Preparing your invitation…</small></div>
+  <div></div>
+  <div class="i-bot fade"><button id="open" disabled>Tap to open</button><button id="skip">Skip intro</button></div>
+</div>
+
+<main id="main">
+<style>
+main{position:relative;z-index:1;opacity:0;visibility:hidden;transition:opacity 1.1s ease,visibility 0s 1.1s}
+main.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
+.wrap{width:min(760px,100% - 36px);margin-inline:auto}
+.hero .wrap>*:not(.names){text-shadow:0 1px 14px rgba(244,238,228,.95),0 0 3px rgba(244,238,228,.9)}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding:24vh 0 8vh}
+.hero .wrap{width:min(1100px,100% - 28px)}
+.hero .as.top{font-size:clamp(20px,4.4vw,26px);color:var(--muga);margin:0 0 6px}
+.pre{margin:0 0 6px;font:italic 500 clamp(19px,4vw,26px)/1.2 "Cormorant Garamond",serif;color:var(--soft)}
+.names{font:400 clamp(38px,10vw,112px)/1.25 "Pinyon Script",cursive;color:var(--muga);margin:0;padding:0 .1em;filter:drop-shadow(0 2px 10px rgba(244,238,228,.95))}
+.split{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;background:linear-gradient(180deg,#a9803f 15%,#6f4f26 62%,#9a7339 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.14em .3em .22em;margin:-.14em -.3em -.22em;will-change:transform,opacity}
+.asn{margin:2px 0 0;font-size:clamp(15px,3.4vw,20px);color:var(--soft)}
+.lead{margin:12px 0 28px;font:500 clamp(18px,3.6vw,23px)/1.3 "Cormorant Garamond",serif;color:var(--ink)}
+.dates{display:inline-grid;grid-template-columns:1fr auto 1fr;gap:clamp(14px,4vw,34px);align-items:center}
+.dates i{width:1px;height:64px;background:var(--line)}
+.dates b{display:block;font:500 clamp(52px,12vw,74px)/1 "Cormorant Garamond",serif;color:var(--ink)}
+.dates span{display:block;font:600 clamp(14px,3.2vw,18px)/1.3 "Cormorant Garamond",serif;color:var(--muga)}
+.dates small{font-size:13px;color:var(--soft)}
+.count{display:flex;justify-content:center;gap:10px;margin:30px 0 6px;flex-wrap:wrap}
+.count div{box-shadow:0 6px 18px rgba(90,60,30,.08);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 0 8px;width:72px}
+.count b{display:block;font:600 28px/1 "Cormorant Garamond",serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.count small{font-size:13px;color:var(--soft)}
+.cap{font-size:13px;color:var(--soft);margin:4px 0 0}
+.where0{margin:18px 0 0;font:600 clamp(16px,3.4vw,19px)/1.3 "Cormorant Garamond",serif;color:var(--ink)}
+.cue{margin-top:5vh;font-size:14px;color:var(--soft);display:grid;justify-items:center;gap:4px}
+.cue i{width:1px;height:38px;background:linear-gradient(var(--muga),transparent);animation:drop 2.2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+</style>
+<section class="hero">
+  <div class="wrap">
+    <p class="as top rv">শুভ বিবাহ</p>
+    <p class="pre rv">Together with their families</p>
+    <h1 class="names"><span class="split">Banamali</span> <span class="split">&amp;</span> <span class="split">Gitanjali</span></h1>
+    <p class="as asn rv">বনমালী দাস &nbsp;·&nbsp; গীতাঞ্জলি কলিতা</p>
+    <p class="lead rv">invite you to celebrate their wedding</p>
+    <div class="dates rv">
+      <div><b>29</b><span>January, Friday</span><small>The wedding</small></div><i></i>
+      <div><b>30</b><span>January, Saturday</span><small>Reception</small></div>
+    </div>
+    <div class="count rv" aria-label="Countdown to the wedding day">
+      <div><b id="cd-d">–</b><small>days</small></div><div><b id="cd-h">–</b><small>hours</small></div><div><b id="cd-m">–</b><small>minutes</small></div><div><b id="cd-s">–</b><small>seconds</small></div>
+    </div>
+    <p class="cap rv">until the wedding day</p>
+    <p class="where0 rv">At home in Pathshala, Nalbari</p>
+    <div class="cue rv"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<style>
+.event{height:175svh;position:relative}
+.stick{position:sticky;top:0;height:100svh;display:grid;align-items:center}
+.ev{box-shadow:0 20px 50px rgba(90,60,30,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);width:min(460px,100% - 36px);margin-inline:clamp(18px,7vw,110px) auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:0 0 26px;overflow:hidden}
+.ev.right{margin-inline:auto clamp(18px,7vw,110px)}
+.ev .in{padding:22px clamp(20px,4vw,32px) 0}
+.tag{margin:0 0 6px;font-size:15px;color:var(--soft)}
+.tag .as{color:var(--muga);font-size:18px;margin-right:8px}
+.ev h2{font-size:clamp(36px,6.4vw,52px)}
+.ev dl{margin:18px 0 22px;display:grid;gap:10px}
+.ev dl div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(134,98,47,.16)}
+.ev dt{font-size:14px;color:var(--soft);padding-top:3px}
+.ev dd{margin:0;font:600 21px/1.3 "Cormorant Garamond",serif;color:var(--ink)}
+.ev dd span{display:block;font:400 15px/1.4 Jost,sans-serif;color:var(--soft);margin-top:2px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:1px solid var(--muga);color:var(--muga);background:transparent;transition:background .3s,color .3s}
+.btn:hover{background:rgba(134,98,47,.08)}
+.btn.solid{background:linear-gradient(180deg,#a9342e,#86271f);color:#fbf6ee;border:0}
+.small{font-size:14px;color:var(--soft);margin:14px 0 0}
+@media(max-width:700px){.stick{align-items:end;padding-bottom:4svh}.ev,.ev.right{margin-inline:auto}}
+</style>
+<section class="event" id="biya">
+  <div class="stick"><article class="ev">
+    <span class="gamosa"></span>
+    <div class="in">
+      <p class="tag rv"><span class="as">বিয়া</span>Biya</p>
+      <h2 class="rv">The wedding</h2>
+      <dl class="rv">
+        <div><dt>Date</dt><dd>Friday, 29 January 2027</dd></div>
+        <div><dt>Venue</dt><dd>Family residence<span>Pathshala, Nalbari, Assam</span></dd></div>
+      </dl>
+      <div class="btns rv"><a class="btn solid" id="g-wed" href="#" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" id="o-wed" href="#" target="_blank" rel="noopener">Outlook</a><a class="btn map" href="#" target="_blank" rel="noopener">Directions</a></div>
+    </div>
+  </article></div>
+</section>
+
+<section class="event" id="reception">
+  <div class="stick"><article class="ev right">
+    <span class="gamosa"></span>
+    <div class="in">
+      <p class="tag rv">The day after</p>
+      <h2 class="rv">Reception</h2>
+      <dl class="rv">
+        <div><dt>Date</dt><dd>Saturday, 30 January 2027</dd></div>
+        <div><dt>Time</dt><dd>1:00 PM to 9:00 PM</dd></div>
+        <div><dt>Venue</dt><dd>Family residence<span>Pathshala, Nalbari, Assam</span></dd></div>
+      </dl>
+      <div class="btns rv"><a class="btn solid" id="g-rec" href="#" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" id="o-rec" href="#" target="_blank" rel="noopener">Outlook</a><a class="btn map" href="#" target="_blank" rel="noopener">Directions</a></div>
+      <p class="small rv">Come any time between 1 and 9. Lunch, dinner, and a lot of tamul-paan.</p>
+    </div>
+  </article></div>
+</section>
+
+<style>
+.close{min-height:135svh;display:grid;align-items:end;text-align:center;padding:50svh 0 14svh;color:#4d3f33}
+.close p{margin:0;color:#5e4e40;font-size:18px}
+.close .as{color:#8a6537;font-size:clamp(20px,4.4vw,26px);margin-bottom:14px}
+.close .sig{font:400 clamp(40px,9vw,74px)/1.3 "Pinyon Script",cursive;color:#7d5c34;margin:4px 0 6px;padding:0 .2em}
+.close .with{font:italic 500 clamp(20px,4vw,24px)/1.3 "Cormorant Garamond",serif;color:#6b5847}
+.close .rows{display:inline-grid;grid-template-columns:auto auto auto;align-items:center;gap:16px;margin:30px 0 0;padding:14px 26px;border:1px solid rgba(125,92,52,.28);border-radius:999px;font:600 clamp(15px,3.4vw,19px)/1.3 "Cormorant Garamond",serif;color:#4d3f33}
+.close .rows i{width:5px;height:5px;border-radius:50%;background:#a9342e}
+.close .gamosa{width:min(300px,64%);margin:34px auto 0;opacity:.9}
+.close .thanks{margin-top:18px;font-size:14px;color:#7a6756}
+@media(min-width:701px){.close{padding-bottom:4svh}}
+</style>
+<section class="close" id="close">
+  <div class="wrap">
+    <p class="as rv">শুভ বিবাহ</p>
+    <p class="with rv">With the blessings of</p>
+    <p class="sig rv">the Das &amp; Kalita families</p>
+    <p class="rv">we look forward to celebrating with you.</p>
+    <div class="rows rv"><span>29 &amp; 30 January 2027</span><i></i><span>Pathshala, Nalbari</span></div>
+    <span class="gamosa rv"></span>
+    <p class="thanks rv">Your presence is our blessing.</p>
+  </div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const io=x=>(x=clamp(x),x<.5?4*x*x*x:1-((-2*x+2)**3)/2);
+const out=x=>1-((1-clamp(x))**3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+const R=Math.random;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- canvas helpers + gamosa motif (also used for CSS bands) ---------- */
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
+function motif(x,cx,cy,s,red){x.strokeStyle=red;x.fillStyle=red;x.lineWidth=Math.max(1.2,s*.13);
+  x.beginPath();x.moveTo(cx,cy-s);x.lineTo(cx+s,cy);x.lineTo(cx,cy+s);x.lineTo(cx-s,cy);x.closePath();x.stroke();
+  const i=s*.42;x.beginPath();x.moveTo(cx,cy-i);x.lineTo(cx+i,cy);x.lineTo(cx,cy+i);x.lineTo(cx-i,cy);x.closePath();x.fill();
+  for(const d of[-1,1]){x.beginPath();x.moveTo(cx+d*s*1.05,cy);x.lineTo(cx+d*s*1.5,cy-s*.32);x.lineTo(cx+d*s*1.5,cy+s*.32);x.closePath();x.fill()}}
+function band(x,X,Y,w,h,step,bg='#f1eadb',red='#a9342e'){x.fillStyle=bg;x.fillRect(X,Y,w,h);x.fillStyle=red;const t=Math.max(2,h*.06);
+  x.fillRect(X,Y+h*.07,w,t);x.fillRect(X,Y+h*.93-t,w,t);x.fillRect(X,Y+h*.17,w,t*.45);x.fillRect(X,Y+h*.83-t*.45,w,t*.45);
+  const s=h*.2;for(let cx=X+step/2;cx<X+w+step;cx+=step){motif(x,cx,Y+h/2,s,red);x.beginPath();x.arc(cx+step/2,Y+h/2,s*.2,0,7);x.fill()}}
+{const[c,x]=cv(184,52);band(x,0,0,184,52,46);document.documentElement.style.setProperty('--gamosa',`url(${c.toDataURL()})`)}
+
+/* ---------- event data and links ---------- */
+const enc=encodeURIComponent,T='Banamali & Gitanjali',LOC=enc('Pathshala, Nalbari, Assam');
+$$('.btn.map').forEach(a=>a.href='https://www.google.com/maps/search/?api=1&query='+LOC);
+$('#g-wed').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(T+' · Wedding')}&dates=20270129/20270130&location=${LOC}&details=${enc('At the family residence, Pathshala')}`;
+$('#o-wed').href=`https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&allday=true&subject=${enc(T+' · Wedding')}&startdt=2027-01-29&enddt=2027-01-30&location=${LOC}`;
+$('#g-rec').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(T+' · Reception')}&dates=20270130T073000Z/20270130T153000Z&location=${LOC}&details=${enc('1:00 PM to 9:00 PM at the family residence, Pathshala')}`;
+$('#o-rec').href=`https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&subject=${enc(T+' · Reception')}&startdt=${enc('2027-01-30T13:00:00+05:30')}&enddt=${enc('2027-01-30T21:00:00+05:30')}&location=${LOC}`;
+
+let guest='';
+try{guest=decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g,' ').replace(/[^\p{L} ]/gu,'').trim().slice(0,24)}catch(e){}
+$('#hi').textContent=guest?`${guest}, you're invited`:"You're invited";
+
+const WED=Date.UTC(2027,0,28,18,30),pad=n=>String(n).padStart(2,'0');
+function tick(){let ms=Math.max(0,WED-Date.now());const d=Math.floor(ms/864e5);ms-=d*864e5;const h=Math.floor(ms/36e5);ms-=h*36e5;const m=Math.floor(ms/6e4),s=Math.floor((ms-m*6e4)/1e3);
+  $('#cd-d').textContent=d;$('#cd-h').textContent=pad(h);$('#cd-m').textContent=pad(m);$('#cd-s').textContent=pad(s)}
+tick();setInterval(tick,1000);
+$$('.split').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>`<span class="ch">${c==='&'?'&amp;':c}</span>`).join('')});
+
+/* ---------- intro / reveal ---------- */
+let seen=false;try{seen=localStorage.getItem('bg-invite-seen')==='1'}catch(e){}
+if(seen)$('#skip').textContent='Welcome back · skip intro';
+const intro=$('#intro'),main=$('#main');
+scrollTo(0,0);
+const G=!!(window.gsap&&window.ScrollTrigger);if(G)gsap.registerPlugin(ScrollTrigger);
+let revealed=false,lenis=null,onReveal=()=>{};
+function reveal(){if(revealed)return;revealed=true;
+  main.classList.add('on');intro.classList.add('gone');document.body.classList.remove('lock');try{localStorage.setItem('bg-invite-seen','1')}catch(e){}
+  if(!G)return;
+  if(!reduce){
+    gsap.fromTo('.hero .ch',{yPercent:60,opacity:0,filter:'blur(10px)'},{yPercent:0,opacity:1,filter:'blur(0px)',duration:1.5,ease:'expo.out',stagger:.045,delay:.1});
+    gsap.fromTo('.hero .rv',{y:26,opacity:0},{y:0,opacity:1,duration:1.2,ease:'power3.out',stagger:.08,delay:.3});
+    if(window.Lenis){lenis=new Lenis({lerp:.08,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+    $$('.event, .close').forEach(sec=>gsap.fromTo(sec.querySelectorAll('.rv'),{y:34,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.07,
+      scrollTrigger:{trigger:sec,start:sec.classList.contains('close')?'top 45%':'top 55%',toggleActions:'play none none reverse'}}));
+    $$('.ev').forEach(ev=>gsap.fromTo(ev,{clipPath:'inset(0 0 100% 0 round 18px)'},{clipPath:'inset(0 0 0% 0 round 18px)',duration:1.1,ease:'power4.inOut',
+      scrollTrigger:{trigger:ev.closest('.event'),start:'top 60%',toggleActions:'play none none reverse'}}));
+  }
+  onReveal();requestAnimationFrame(()=>ScrollTrigger.refresh())}
+
+let renderer=null;
+try{if(window.THREE&&G)renderer=new THREE.WebGLRenderer({canvas:$('#gl'),antialias:true,alpha:true,powerPreference:'high-performance'})}catch(e){renderer=null}
+if(!renderer){$('#load').textContent='';reveal()}else{start().catch(err=>{console.error(err);reveal()})}
+
+async function start(){
+  await Promise.race([Promise.all(['120px "Pinyon Script"','600 40px "Cormorant Garamond"','italic 500 40px "Cormorant Garamond"','500 40px "Noto Serif Bengali"'].map(f=>document.fonts.load(f,f.includes('Bengali')?'শুভ বিবাহ':'Aa'))),new Promise(r=>setTimeout(r,2500))]);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));
+  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(35,1,.1,100);scene.add(camera);
+  const TAN=Math.tan(THREE.MathUtils.degToRad(17.5)),aniso=renderer.capabilities.getMaxAnisotropy();
+  const tex=c=>{const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=aniso;return t};
+  function grain(x,w,h,a){const d=x.getImageData(0,0,w,h),p=d.data;for(let i=0;i<p.length;i+=4){const n=(R()-.5)*a;p[i]+=n;p[i+1]+=n;p[i+2]+=n}x.putImageData(d,0,0)}
+
+  /* ---- studio environment for metal + soft reflections ---- */
+  {const es=new THREE.Scene(),sg=new THREE.SphereGeometry(10,32,16),P=sg.attributes.position,col=[];
+    const top=new THREE.Color('#fff0d8'),mid=new THREE.Color('#5a3c30'),bot=new THREE.Color('#140b0a'),c=new THREE.Color();
+    for(let i=0;i<P.count;i++){const y=P.getY(i)/10;c.copy(mid).lerp(y>0?top:bot,Math.abs(y)**.8);col.push(c.r,c.g,c.b)}
+    sg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));es.add(new THREE.Mesh(sg,new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true})));
+    for(const[w,h,p,k]of[[7,3,[-5,5,5],4],[3,6,[6,1,3],2.6],[8,2,[0,-1,-7],1.2]]){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(1,.9,.76).multiplyScalar(k),side:THREE.DoubleSide}));m.position.set(...p);m.lookAt(0,0,0);es.add(m)}
+    const pm=new THREE.PMREMGenerator(renderer);scene.environment=pm.fromScene(es,.03).texture;pm.dispose()}
+  scene.add(new THREE.AmbientLight(0xffe6cc,.25));
+  const key=new THREE.DirectionalLight(0xfff0d8,.9);key.position.set(-2,3,6);scene.add(key);
+  const glint=new THREE.PointLight(0xffd29a,.7,14);scene.add(glint);
+
+  /* ---- envelope (gamosa-trimmed) ---- */
+  const W=2.6,H=1.75,VY=.02,TIPY=-.24,FH=H/2-TIPY,CW=2.4,CH=1.6,CZ=.9;
+  function liningTex(){const[c,x]=cv(256,256);x.fillStyle='#7a2421';x.fillRect(0,0,256,256);
+    for(const[cx,cy]of[[64,64],[192,192]])motif(x,cx,cy,16,'rgba(241,234,219,.55)');
+    for(const[cx,cy]of[[192,64],[64,192]]){x.fillStyle='rgba(241,234,219,.4)';x.beginPath();x.arc(cx,cy,4,0,7);x.fill()}
+    grain(x,256,256,10);const t=tex(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(5,3.4);return t}
+  function pocketTex(){const w=1024,h=Math.round(1024*H/W);const[c,x]=cv(w,h);x.fillStyle='#d3bc94';x.fillRect(0,0,w,h);
+    const vy=h*(1-(VY+H/2)/H);
+    x.fillStyle='rgba(110,70,40,.06)';x.beginPath();x.moveTo(0,h);x.lineTo(w,h);x.lineTo(w/2,vy+40);x.closePath();x.fill();
+    x.strokeStyle='rgba(130,90,60,.25)';x.lineWidth=2;x.beginPath();x.moveTo(0,h);x.lineTo(w/2,vy+40);x.lineTo(w,h);x.stroke();
+    band(x,0,h-64,w,50,48);x.fillStyle='#a9342e';x.fillRect(0,h-10,w,5);
+    x.textAlign='center';x.fillStyle='#5a3f1f';x.font='60px "Pinyon Script"';x.fillText(guest?'For '+guest:'For you & family',w/2,h*.825);
+    x.font='600 24px "Cormorant Garamond"';x.fillStyle='#6e5433';x.fillText('BANAMALI  &  GITANJALI   ·   29 – 30 . 01 . 2027',w/2,h*.872);
+    grain(x,w,h,12);return tex(c)}
+  function flapTex(){const w=1024,h=Math.round(1024*FH/W);const[c,x]=cv(w,h);x.fillStyle='#cbb38a';x.fillRect(0,0,w,h);
+    x.strokeStyle='#a9342e';x.lineWidth=5;x.beginPath();x.moveTo(26,12);x.lineTo(w/2,h-22);x.lineTo(w-26,12);x.stroke();
+    x.lineWidth=2;x.beginPath();x.moveTo(60,12);x.lineTo(w/2,h-60);x.lineTo(w-60,12);x.stroke();
+    grain(x,w,h,12);return tex(c)}
+  function cardTex(){const w=1536,h=1024;const[c,x]=cv(w,h);
+    const g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#f5efe5');g.addColorStop(.5,'#f1eadf');g.addColorStop(1,'#ebe2d3');x.fillStyle=g;x.fillRect(0,0,w,h);
+    x.strokeStyle='rgba(134,98,47,.04)';x.lineWidth=1;for(let i=-h;i<w;i+=6){x.beginPath();x.moveTo(i,0);x.lineTo(i+h,h);x.stroke()}
+    band(x,0,40,w,70,64);band(x,0,h-110,w,70,64);
+    x.strokeStyle='#b08a4f';x.lineWidth=2;x.strokeRect(46,140,w-92,h-280);
+    x.textAlign='center';x.fillStyle='#86622f';x.font='600 52px "Noto Serif Bengali"';x.fillText('শুভ বিবাহ',w/2,250);
+    x.fillStyle='#665443';x.font='italic 500 40px "Cormorant Garamond"';x.fillText('Together with their families',w/2,315);
+    const gg=x.createLinearGradient(0,360,0,520);gg.addColorStop(0,'#a9803f');gg.addColorStop(.6,'#6f4f26');gg.addColorStop(1,'#9a7339');
+    x.fillStyle=gg;x.font='150px "Pinyon Script"';x.fillText('Banamali & Gitanjali',w/2,500);
+    x.fillStyle='#665443';x.font='500 34px "Noto Serif Bengali"';x.fillText('বনমালী দাস  ·  গীতাঞ্জলি কলিতা',w/2,580);
+    x.fillStyle='#86622f';x.font='600 46px "Cormorant Garamond"';x.fillText('29 & 30 January 2027',w/2,730);
+    grain(x,w,h,6);return tex(c)}
+  function xoraiIcon(x,cx,cy,s,fill){x.fillStyle=fill;x.beginPath();
+    x.moveTo(cx,cy-s);x.quadraticCurveTo(cx+s*.12,cy-s*.6,cx+s*.55,cy-s*.15);x.lineTo(cx+s*.62,cy-s*.05);x.lineTo(cx+s*.12,cy+s*.1);x.lineTo(cx+s*.1,cy+s*.5);
+    x.lineTo(cx+s*.45,cy+s*.75);x.lineTo(cx-s*.45,cy+s*.75);x.lineTo(cx-s*.1,cy+s*.5);x.lineTo(cx-s*.12,cy+s*.1);x.lineTo(cx-s*.62,cy-s*.05);x.lineTo(cx-s*.55,cy-s*.15);
+    x.quadraticCurveTo(cx-s*.12,cy-s*.6,cx,cy-s);x.fill()}
+  function sealTex(){const[c,x]=cv(512,512);const g=x.createRadialGradient(220,200,20,256,256,256);g.addColorStop(0,'#a93a33');g.addColorStop(1,'#5e1915');x.fillStyle=g;x.fillRect(0,0,512,512);
+    x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=10;x.beginPath();x.arc(256,256,182,0,7);x.stroke();
+    xoraiIcon(x,262,262,120,'rgba(40,5,5,.5)');xoraiIcon(x,256,254,120,'#d8b57a');return tex(c)}
+  function bumpTex(){const[c,x]=cv(512,512);x.fillStyle='#777';x.fillRect(0,0,512,512);x.strokeStyle='#333';x.lineWidth=12;x.beginPath();x.arc(256,256,182,0,7);x.stroke();xoraiIcon(x,256,254,120,'#fff');return new THREE.CanvasTexture(c)}
+  function shapeGeo(pts,minX,minY,w,h){const g=new THREE.ShapeGeometry(new THREE.Shape(pts.map(p=>new THREE.Vector2(p[0],p[1]))));const P=g.attributes.position,U=g.attributes.uv;for(let i=0;i<P.count;i++)U.setXY(i,(P.getX(i)-minX)/w,(P.getY(i)-minY)/h);return g}
+
+  const env=new THREE.Group();scene.add(env);
+  const lining=liningTex(),paper=o=>new THREE.MeshStandardMaterial(Object.assign({roughness:.88,metalness:0,envMapIntensity:.5},o));
+  env.add(new THREE.Mesh(new THREE.PlaneGeometry(W,H),paper({map:lining})));
+  const cardRig=new THREE.Group();scene.add(cardRig);
+  const card=new THREE.Mesh(new THREE.PlaneGeometry(CW,CH),new THREE.MeshBasicMaterial({map:cardTex(),transparent:true,toneMapped:false}));card.position.set(0,-.05,.01);cardRig.add(card);
+  const pocket=new THREE.Mesh(shapeGeo([[-W/2,-H/2],[W/2,-H/2],[W/2,H/2],[0,VY],[-W/2,H/2]],-W/2,-H/2,W,H),paper({map:pocketTex()}));pocket.position.z=.02;env.add(pocket);
+  const flapPivot=new THREE.Group();flapPivot.position.set(0,H/2,.03);env.add(flapPivot);
+  const fg=shapeGeo([[-W/2,0],[0,-FH],[W/2,0]],-W/2,-FH,W,FH);
+  flapPivot.add(new THREE.Mesh(fg,paper({map:flapTex()})));flapPivot.add(new THREE.Mesh(fg,paper({map:lining,side:THREE.BackSide})));
+  const SR=.2,sg=new THREE.CylinderGeometry(SR,SR,.05,56,1);
+  {const P=sg.attributes.position;for(let i=0;i<P.count;i++){const px=P.getX(i),pz=P.getZ(i),r=Math.hypot(px,pz);if(r>SR*.9){const a=Math.atan2(pz,px),k=1+.06*Math.sin(a*7)+.035*Math.sin(a*13+1);P.setX(i,px*k);P.setZ(i,pz*k)}}sg.rotateX(Math.PI/2);sg.computeVertexNormals()}
+  const wax=new THREE.MeshStandardMaterial({color:0x7a201c,roughness:.4});
+  const seal=new THREE.Mesh(sg,[wax,new THREE.MeshStandardMaterial({map:sealTex(),bumpMap:bumpTex(),bumpScale:.02,roughness:.35}),wax]);
+  const SEAL0=new THREE.Vector3(0,TIPY+.08,.065);seal.position.copy(SEAL0);env.add(seal);
+
+  /* ---- geometry merge helper ---- */
+  function merge(items){let n=0;for(const[g]of items)n+=g.attributes.position.count;
+    const pos=new Float32Array(n*3),nor=new Float32Array(n*3),uv=new Float32Array(n*2),v=new THREE.Vector3(),nm=new THREE.Matrix3();let o=0;
+    for(const[g,m]of items){nm.getNormalMatrix(m);const P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv;
+      for(let i=0;i<P.count;i++,o++){v.fromBufferAttribute(P,i).applyMatrix4(m);pos[o*3]=v.x;pos[o*3+1]=v.y;pos[o*3+2]=v.z;
+        v.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();nor[o*3]=v.x;nor[o*3+1]=v.y;nor[o*3+2]=v.z;uv[o*2]=U?U.getX(i):0;uv[o*2+1]=U?U.getY(i):0}}
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.BufferAttribute(pos,3));G.setAttribute('normal',new THREE.BufferAttribute(nor,3));G.setAttribute('uv',new THREE.BufferAttribute(uv,2));return G}
+  const O=new THREE.Object3D();
+  const M=(fn)=>{O.position.set(0,0,0);O.rotation.set(0,0,0);O.scale.set(1,1,1);fn(O);O.updateMatrix();return O.matrix.clone()};
+
+  /* ---- Kopou phool (foxtail orchid): petals with spotted texture, lip, column ---- */
+  function orchidAtlas(){const[c,x]=cv(512,256);
+    let g=x.createRadialGradient(128,250,8,128,140,190);g.addColorStop(0,'#fffcfc');g.addColorStop(.6,'#f3e1ea');g.addColorStop(1,'#d9a9c2');x.fillStyle=g;x.fillRect(0,0,256,256);
+    x.strokeStyle='rgba(180,110,150,.16)';x.lineWidth=1.2;for(let i=-4;i<=4;i++){x.beginPath();x.moveTo(128,256);x.quadraticCurveTo(128+i*10,140,128+i*22,0);x.stroke()}
+    for(let i=0;i<60;i++){const px=24+R()*208,py=18+R()*200,r=2+R()*4.5;x.fillStyle=`rgba(${150+R()*30|0},${48+R()*25|0},${98+R()*25|0},${.45+R()*.35})`;x.beginPath();x.ellipse(px,py,r,r*(.6+R()*.6),R()*3,0,7);x.fill()}
+    g=x.createLinearGradient(0,256,0,0);g.addColorStop(0,'#6e2150');g.addColorStop(.6,'#963a6c');g.addColorStop(1,'#bb6895');x.fillStyle=g;x.fillRect(256,0,256,256);
+    x.fillStyle='rgba(255,240,245,.16)';x.fillRect(376,0,14,256);return tex(c)}
+  function partGeo(len,wid,cup,curl,lip){const g=new THREE.PlaneGeometry(1,1,3,6),P=g.attributes.position,U=g.attributes.uv;
+    for(let i=0;i<P.count;i++){const u=U.getX(i),v=U.getY(i);const w=wid*Math.pow(Math.sin(Math.PI*(v*.9+.1)),.75)*(lip?1.25-.45*v:1);const xx=(u-.5)*2*w;
+      P.setXYZ(i,xx,v*len,cup*(xx/wid)**2*.5+curl*v*v);U.setX(i,u*.5+(lip?.5:0))}
+    g.computeVertexNormals();return g.toNonIndexed()}
+  const sep=partGeo(1,.36,.1,-.06),pet=partGeo(.88,.42,.12,-.1),lipG=partGeo(.6,.3,.34,.22,true);
+  const col=new THREE.SphereGeometry(.08,8,6).toNonIndexed();{const U=col.attributes.uv;for(let i=0;i<U.count;i++)U.setXY(i,.25,.15)}
+  const floretGeo=merge([
+    ...[90,210,330].map(a=>[sep,M(o=>{o.rotateZ(THREE.MathUtils.degToRad(a-90));o.rotateX(.22)})]),
+    ...[30,150].map(a=>[pet,M(o=>{o.rotateZ(THREE.MathUtils.degToRad(a-90));o.rotateX(.3);o.position.z=.01})]),
+    [lipG,M(o=>{o.rotateZ(Math.PI);o.rotateX(.65);o.position.z=.03})],
+    [col,M(o=>{o.position.set(0,.05,.05);o.scale.set(1,1.3,1)})]]);
+  const floretMat=new THREE.MeshStandardMaterial({map:orchidAtlas(),side:THREE.DoubleSide,roughness:.55,envMapIntensity:.6});
+  const greenMat=new THREE.MeshStandardMaterial({color:0x3e5530,roughness:.6,envMapIntensity:.6,side:THREE.DoubleSide});
+  function leafGeo(len){const g=new THREE.PlaneGeometry(1,1,1,12),P=g.attributes.position,U=g.attributes.uv;
+    for(let i=0;i<P.count;i++){const u=U.getX(i),v=U.getY(i);const w=.075*(1-v*.55);P.setXYZ(i,(u-.5)*2*w,v*len,.35*v*v*len+Math.abs(u-.5)*.03)}
+    g.computeVertexNormals();return g.toNonIndexed()}
+  function raceme(len,count){
+    const V=(a,b,c)=>new THREE.Vector3(a,b,c);
+    const curve=new THREE.CatmullRomCurve3([V(0,.22,0),V(.03,0,.03),V(.07,-len*.35,.07),V(.02,-len*.7,.04),V(-.04,-len,-.01)]);
+    const items=[];
+    for(let i=0;i<count;i++){const t=.08+.92*i/count,p=curve.getPointAt(t),tg=curve.getTangentAt(t),ang=i*2.39996;
+      const side=V(Math.cos(ang),0,Math.sin(ang));side.sub(tg.clone().multiplyScalar(side.dot(tg))).normalize();
+      const sc=.064*(t<.8?1:Math.max(.32,1-(t-.8)*3.4))*(.8+R()*.35),at=p.clone().add(side.clone().multiplyScalar(.012+sc*.35));
+      items.push([floretGeo,M(o=>{o.position.copy(at);o.lookAt(at.clone().add(side).add(V(0,-.45,0)));o.rotateZ(R()*6);o.scale.setScalar(sc)})])}
+    const stem=new THREE.TubeGeometry(curve,48,.006,5,false).toNonIndexed(),lf=leafGeo(.34);
+    const g2=merge([[stem,new THREE.Matrix4()],...[0,2.2,4.1].map(phi=>[lf,M(o=>{o.position.set(0,.22,0);o.rotateY(phi+R()*.4);o.rotateX(1.2+R()*.2)})])]);
+    const grp=new THREE.Group();grp.add(new THREE.Mesh(merge(items),floretMat),new THREE.Mesh(g2,greenMat));return grp}
+  const proto=[raceme(1.1,92),raceme(.95,76)];
+  const makeRaceme=i=>{const p=proto[i%2],g=new THREE.Group();p.children.forEach(m=>g.add(new THREE.Mesh(m.geometry,m.material)));return g};
+
+  /* ---- Xorai: bell-metal offering stand with lid ---- */
+  function engr(){const[c,x]=cv(512,512);x.fillStyle='#808080';x.fillRect(0,0,512,512);x.fillStyle='#4a4a4a';
+    for(let y=8;y<512;y+=22){x.fillRect(0,y,512,3)}x.fillStyle='#b0b0b0';for(let y=19;y<512;y+=44)for(let i=0;i<512;i+=16){x.beginPath();x.arc(i+((y/44|0)%2)*8,y,3,0,7);x.fill()}
+    const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,1);return t}
+  const V2=(a,b)=>new THREE.Vector2(a,b);
+  const metal=new THREE.MeshStandardMaterial({color:0xb07c38,metalness:1,roughness:.24,bumpMap:engr(),bumpScale:.006,side:THREE.DoubleSide});
+  const xorai=new THREE.Group();
+  {const base=[[0,0],[.40,0],[.43,.015],[.42,.035],[.34,.05],[.22,.08],[.13,.12],[.09,.16],[.12,.19],[.12,.21],[.07,.24],[.06,.30],[.10,.32],[.10,.34],[.06,.36],[.07,.40],[.16,.42],[.32,.45],[.45,.49],[.52,.515],[.535,.53],[.5,.535],[.44,.52]].map(p=>V2(...p));
+   const lid=[[.47,.53],[.465,.55],[.40,.585],[.30,.63],[.21,.68],[.15,.73],[.12,.77],[.10,.80],[.13,.82],[.09,.84],[.05,.88],[.075,.90],[.06,.93],[.03,.97],[.012,1],[0,1.01]].map(p=>V2(...p));
+   const a=new THREE.Mesh(new THREE.LatheGeometry(base,72),metal),b=new THREE.Mesh(new THREE.LatheGeometry(lid,72),metal);a.position.y=b.position.y=-.5;xorai.add(a,b);
+   // gamosa-red ribbon tied at the stem
+   const rib=new THREE.Mesh(new THREE.TorusGeometry(.075,.012,8,40),new THREE.MeshStandardMaterial({color:0x9c2f2a,roughness:.6}));rib.rotation.x=Math.PI/2;rib.position.y=-.5+.33;xorai.add(rib)}
+  xorai.visible=false;camera.add(xorai);
+
+  /* ---- Jaapi: painted bamboo hat ---- */
+  function jaapiTex(){const S=1024,[c,x]=cv(S,S),Y=v=>(1-v)*S,VR=7/13;
+    x.fillStyle='#c9a878';x.fillRect(0,0,S,S);
+    x.strokeStyle='rgba(90,60,30,.25)';x.lineWidth=2;for(let i=-S;i<S*2;i+=10){x.beginPath();x.moveTo(i,0);x.lineTo(i+S,S);x.stroke();x.beginPath();x.moveTo(i,S);x.lineTo(i+S,0);x.stroke()}
+    const bandV=(v0,v1,col)=>{x.fillStyle=col;x.fillRect(0,Y(v1*VR),S,Y(v0*VR)-Y(v1*VR))};
+    bandV(0,.07,'#7e2c27');bandV(.2,.23,'#221615');bandV(.23,.62,'#8a332d');bandV(.62,.65,'#221615');bandV(.78,.86,'#8a332d');bandV(.95,1,'#221615');
+    const y0=Y(.62*VR),y1=Y(.23*VR),mh=y1-y0,n=12,step=S/n;
+    for(let i=0;i<n;i++){const cx=i*step+step/2,cy=y0+mh/2;
+      x.fillStyle='#d2b47a';x.beginPath();x.moveTo(cx,cy-mh*.38);x.lineTo(cx+step*.3,cy);x.lineTo(cx,cy+mh*.38);x.lineTo(cx-step*.3,cy);x.closePath();x.fill();
+      x.fillStyle='#2f4a2e';x.beginPath();x.moveTo(cx,cy-mh*.22);x.lineTo(cx+step*.17,cy);x.lineTo(cx,cy+mh*.22);x.lineTo(cx-step*.17,cy);x.closePath();x.fill();
+      x.fillStyle='#f1eadb';x.beginPath();x.arc(cx,cy,mh*.06,0,7);x.fill();x.beginPath();x.arc(cx+step/2,cy,mh*.07,0,7);x.fill()}
+    const z0=Y(.86*VR),z1=Y(.78*VR);for(let i=0;i<48;i++){const cx=i*S/48;x.fillStyle=i%2?'#d2b47a':'#eee5d4';x.beginPath();x.moveTo(cx,z1);x.lineTo(cx+S/96,z0);x.lineTo(cx+S/48,z1);x.fill()}
+    grain(x,S,S,12);return tex(c)}
+  const jaapi=new THREE.Group(),jaInner=new THREE.Group();jaapi.add(jaInner);
+  {const pts=[[0,.30],[.05,.295],[.15,.26],[.30,.19],[.45,.12],[.60,.06],[.70,.025],[.80,0],[.78,-.012],[.60,.035],[.40,.10],[.2,.18],[.05,.23],[0,.24]].map(p=>V2(...p));
+   const m=new THREE.Mesh(new THREE.LatheGeometry(pts,96),new THREE.MeshStandardMaterial({map:jaapiTex(),roughness:.8,side:THREE.DoubleSide,envMapIntensity:.7}));m.position.y=-.12;jaInner.add(m);
+   const knob=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),new THREE.MeshStandardMaterial({color:0x7a2a25,roughness:.5}));knob.position.y=.19;jaInner.add(knob)}
+  jaapi.visible=false;camera.add(jaapi);
+
+  /* ---- Gamosa cloth ---- */
+  function gamosaTex(){const w=2048,h=640,[c,x]=cv(w,h),RED='#a32f29';
+    x.fillStyle='#fbf8f1';x.fillRect(0,0,w,h);
+    x.strokeStyle='rgba(140,115,80,.09)';x.lineWidth=1;for(let i=0;i<w;i+=4){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let j=0;j<h;j+=4){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}
+    // long borders: thick, thin, then a row of small woven diamonds
+    for(const top of[true,false]){const Y=v=>top?v:h-v;x.fillStyle=RED;x.fillRect(0,Math.min(Y(14),Y(30)),w,16);x.fillRect(0,Math.min(Y(40),Y(46)),w,6);
+      for(let cx=40;cx<w-380;cx+=34)motif(x,cx,Y(66),9,RED);x.fillRect(0,Math.min(Y(86),Y(89)),w,3)}
+    // decorated end panel (phul) + fringe
+    const X0=w-400;x.fillStyle=RED;x.fillRect(X0,0,10,h);x.fillRect(X0+18,0,4,h);x.fillRect(w-70,0,4,h);x.fillRect(w-60,0,10,h);
+    for(let r=0;r<5;r++)for(let k=0;k<4;k++){const cx=X0+70+k*78,cy=128+r*96;motif(x,cx,cy,22,RED);x.beginPath();x.arc(cx+39,cy+48,5,0,7);x.fill()}
+    for(let y=0;y<h;y+=7){x.fillStyle='rgba(163,47,41,.55)';x.fillRect(w-46,y,46,2)}
+    // a modest band at the plain end too
+    x.fillStyle=RED;x.fillRect(46,0,6,h);x.fillRect(60,0,2,h);
+    grain(x,w,h,7);return tex(c)}
+  const gGeo=new THREE.PlaneGeometry(2.4,.8,160,16),gBase=gGeo.attributes.position.array.slice();
+  const gamosa=new THREE.Mesh(gGeo,new THREE.MeshStandardMaterial({map:gamosaTex(),roughness:.85,side:THREE.DoubleSide,envMapIntensity:.55}));gamosa.visible=false;camera.add(gamosa);
+  const gShadow=(()=>{const[c,x]=cv(256,128);x.shadowColor='rgba(60,40,20,1)';x.shadowBlur=26;x.shadowOffsetX=1000;x.fillStyle='#000';x.fillRect(-1000+34,30,188,68);
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.05),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,opacity:.3,depthWrite:false,toneMapped:false}));m.position.set(.05,-.09,-.16);gamosa.add(m);return m})();
+
+  /* ---- falling florets + dust (camera space) ---- */
+  const FN=innerWidth<700?16:26,fall=new THREE.InstancedMesh(floretGeo,floretMat,FN);fall.visible=false;fall.frustumCulled=false;camera.add(fall);
+  const fl=[...Array(FN)].map(()=>({d:2+R()*3,x:0,y:0,vy:.07+R()*.09,ph:R()*6,f:.4+R()*.6,rx:R()*6,ry:R()*6,rz:R()*6,sp:(R()-.5)*1.6,s:.035+R()*.03}));
+  const dummy=new THREE.Object3D();
+  function seedFall(spread){for(const p of fl){const hh=TAN*p.d,hw=hh*camera.aspect;p.x=(R()*2-1)*hw*1.05;p.y=spread?hh*1.1+R()*hh*2.2:(R()*2-1)*hh}}
+  const[dc,dx]=cv(64,64);{const g=dx.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,240,210,1)');g.addColorStop(.3,'rgba(240,210,150,.5)');g.addColorStop(1,'rgba(240,210,150,0)');dx.fillStyle=g;dx.fillRect(0,0,64,64)}
+  const DN=70,dpos=new Float32Array(DN*3);for(let i=0;i<DN;i++){const d=2+R()*5,hh=TAN*d;dpos.set([(R()*2-1)*hh*2,(R()*2-1)*hh,-d],i*3)}
+  const dust=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({size:.03,map:new THREE.CanvasTexture(dc),transparent:true,opacity:.45,depthWrite:false,color:0xa88a5e}));
+  dust.geometry.setAttribute('position',new THREE.BufferAttribute(dpos,3));dust.frustumCulled=false;camera.add(dust);
+
+  /* ---- world decor: orchids hanging over the hero + sprays along the page ---- */
+  const S={g:0,hero:0,page:0,xo:0,ja:0,ga:0,seal:0};
+  let decor=null,hang=[],sprays=[],homeZ=0,introD=0,L={};
+  function buildDecor(){if(decor)scene.remove(decor);decor=new THREE.Group();decor.position.z=homeZ;scene.add(decor);hang=[];sprays=[];
+    const asp=camera.aspect,P=asp<.8,maxScroll=Math.max(0,main.scrollHeight-innerHeight),k=2*TAN*3/innerHeight;
+    const xs=P?[[-.9,2.7],[.86,3],[.45,4.6],[-.4,5]]:[[-.86,2.8],[-.62,3.8],[-.36,5.2],[.38,5],[.64,3.6],[.9,2.9]];
+    xs.forEach(([fx,D],i)=>{const hh=TAN*D,hw=hh*asp,r=makeRaceme(i),s=(P?.32:.42)*2*hh/1.1*(.85+R()*.3);
+      r.scale.setScalar(s);r.position.set(fx*hw,hh+.12-R()*.1*hh,-D);r.rotation.y=R()*6;r.userData={ang:0,vel:0,ph:R()*6,ry:r.rotation.y,dir:fx>0?1:-1};decor.add(r);hang.push(r)});
+    const N=P?4:7;
+    for(let i=0;i<N;i++){const D=3.6+R()*2.6,hh=TAN*D,hw=hh*asp,side=i%2?1:-1,r=makeRaceme(i+1);
+      r.scale.setScalar((P?.45:.6)*(.8+R()*.4));r.position.set(side*hw*(P?1.02:.86+R()*.12),lerp(-hh*1.1,-maxScroll*k-hh*.4,(i+.5+R()*.4)/N),-D);
+      r.rotation.set(0,R()*6,side*(.5+R()*.5));r.userData={ang:0,vel:0,ph:R()*6,ry:r.rotation.y,rz:r.rotation.z,dir:side};decor.add(r);sprays.push(r)}
+    decor.visible=state!=='idle'}
+  function layout(){const D=3.2,hh=TAN*D,asp=camera.aspect,hw=hh*asp,P=asp<.9;
+    L={D,hh,hw,P,xoS:P?Math.min(.62*hh,1.45*hw):Math.min(1.2*hh,.75*hw),jaS:P?Math.min(.95*hw,.5*hh):Math.min(.82*hw,.9*hh),gaS:P?1.7*hw:Math.min(.85*hw,1.5),
+      restX:P?0:hw*.46,restY:P?hh*.5:0}}
+
+  /* ---- sizing ---- */
+  let state='idle',lastW=0,rigFollow=true,falling=false;
+  function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();layout();
+    introD=Math.max(W*1.25/(2*TAN*camera.aspect),H*2.1/(2*TAN));homeZ=CZ+CW*.98/(2*TAN*camera.aspect);
+    if(state==='idle')camera.position.set(0,0,introD);
+    if(w!==lastW){lastW=w;buildDecor();if(state==='open')camera.position.z=homeZ}}
+  addEventListener('resize',resize);resize();
+  let px=0,py=0;addEventListener('pointermove',e=>{px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5},{passive:true});
+
+  function chime(){try{const A=new(window.AudioContext||window.webkitAudioContext)(),t=A.currentTime;
+    [[988,0],[1318,.14],[1976,.3]].forEach(([f,d])=>[1,2.76].forEach((m,j)=>{const o=A.createOscillator(),g=A.createGain();o.frequency.value=f*m;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(j?.01:.045,t+d+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d+2.2);o.connect(g).connect(A.destination);o.start(t+d);o.stop(t+d+2.3)}))}catch(e){}}
+
+  /* ---- intro timeline ---- */
+  let tl=null;
+  function buildTL(){tl=gsap.timeline({paused:true,onComplete:()=>{state='open';env.visible=false;card.visible=false}});
+    tl.to(env.rotation,{x:0,y:0,duration:.5,ease:'power2.out'},0).to(env.position,{y:0,duration:.5,ease:'power2.out'},0)
+      .to(S,{seal:1,duration:.9,ease:'power2.in'},0)
+      .to(flapPivot.rotation,{x:-Math.PI*1.04,duration:1.1,ease:'power2.inOut'},.35)
+      .to(flapPivot.position,{z:-.02,duration:.4,ease:'none'},.9)
+      .to(card.position,{y:1.85,duration:1.15,ease:'power2.inOut'},1.25)
+      .add(()=>{rigFollow=false},2.3)
+      .add(()=>{falling=true;fall.visible=true;seedFall(true)},1.9)
+      .to(env.position,{y:-4.8,duration:1.3,ease:'power2.in'},2.4).to(env.rotation,{x:.55,duration:1.3,ease:'power2.in'},2.4)
+      .to(card.position,{y:0,z:CZ,duration:1.3,ease:'power3.inOut'},2.4)
+      .to(camera.position,{z:()=>homeZ,duration:1.6,ease:'power2.inOut'},2.9)
+      .add(()=>{decor.visible=true},3.2).to(S,{g:1,duration:2.2,ease:'expo.out'},3.2)
+      .add(reveal,3.75).to(card.material,{opacity:0,duration:.6,ease:'none'},3.8)}
+  function open(){if(state!=='idle')return;state='opening';chime();intro.classList.add('opening');buildTL();tl.play()}
+  function skip(){if(state==='idle'){state='opening';buildTL()}tl.progress(1);decor.visible=true;S.g=1;reveal();if(!reduce&&!falling){falling=true;fall.visible=true;seedFall(false)}}
+  intro.addEventListener('click',e=>{if(e.target.id!=='skip')open()});
+  $('#skip').addEventListener('click',e=>{e.stopPropagation();skip()});
+  $('#open').disabled=false;$('#load').textContent='Tap the seal to open';
+
+  onReveal=()=>{const st=(trigger,key,start,end)=>gsap.to(S,{[key]:1,ease:'none',scrollTrigger:{trigger,start,end,scrub:reduce?true:1.2}});
+    st('.hero','hero','top top','bottom top');st(main,'page','top top','bottom bottom');
+    st('#biya','xo','top bottom','bottom top');st('#reception','ja','top bottom','bottom top');st('#close','ga','top bottom','bottom bottom')};
+  if(reduce)skip();
+
+  /* ---- per-frame ---- */
+  function pose(obj,t,side,scale){const a=out(seg(t,.04,.4)),b=io(seg(t,.66,.98));obj.visible=t>.005&&t<.995;if(!obj.visible)return;
+    let x,y;if(L.P){x=0;y=lerp(-L.hh*1.8,L.restY,a);y=lerp(y,L.hh*1.9,b)}
+    else{x=lerp(side*L.hw*1.25,side*L.restX,a);y=lerp(-L.hh*1.4,L.restY,a);x=lerp(x,side*L.restX*.75,b);y=lerp(y,L.hh*1.8,b)}
+    obj.position.set(x,y,-L.D);obj.scale.setScalar(scale*(.75+.25*a))}
+  const swing=(r,dt,time,vel,amp)=>{const u=r.userData,target=Math.sin(time*.7+u.ph)*.05*amp+clamp(-vel*.0035,-.4,.4);u.vel+=((target-u.ang)*14-u.vel*3.2)*dt;u.ang+=u.vel*dt;return u.ang};
+
+  gsap.ticker.add((time,deltaMs)=>{const dt=Math.min(.05,deltaMs/1000),vel=lenis?lenis.velocity:0;
+    glint.position.set(Math.sin(time*.7)*2.2,1+Math.cos(time*.5)*.6,camera.position.z-3);
+    if(state==='idle'){env.rotation.y=lerp(env.rotation.y,px*.35,.06);env.rotation.x=lerp(env.rotation.x,py*.22,.06);env.position.y=Math.sin(time*1.2)*.035}
+    if(rigFollow){cardRig.position.copy(env.position);cardRig.rotation.copy(env.rotation)}else{cardRig.position.set(0,0,0);cardRig.rotation.set(0,0,0)}
+    const s1=S.seal;seal.visible=s1<.999;if(s1>0){seal.position.set(SEAL0.x+s1*.7,SEAL0.y+s1*.6-s1*s1*3.4,SEAL0.z+s1*1.6);seal.rotation.set(s1*2.6,s1*1.4,s1*3.2)}
+    if(state!=='idle')camera.position.y=-scrollY*(2*TAN*3/innerHeight);
+    if(decor&&decor.visible){const g=S.g;
+      for(const r of hang){const u=r.userData,a=swing(r,dt,time,vel,1);r.rotation.z=a;r.rotation.x=a*.4;r.rotation.y=u.ry+S.hero*1.4*u.dir+(reduce?0:time*.05);r.position.y+=0;r.scale.y=r.scale.x;r.visible=g>.01;r.children.forEach(m=>m.position.y=(1-g)*2.2)}
+      for(const r of sprays){const u=r.userData,a=swing(r,dt,time,vel,.6);r.rotation.y=u.ry+S.page*Math.PI*1.6*u.dir;r.rotation.z=u.rz+a;r.children.forEach(m=>m.scale.setScalar(g))}}
+    // xorai, jaapi, gamosa driven by scroll progress
+    if(state==='open'||revealed){
+      pose(xorai,S.xo,1,L.xoS);if(xorai.visible){xorai.rotation.set(lerp(.35,-.15,S.xo),S.xo*Math.PI*2.2+time*.12,lerp(-.12,.1,S.xo)*(L.P?0:1))}
+      pose(jaapi,S.ja,-1,L.jaS);if(jaapi.visible){jaapi.rotation.set(lerp(1.25,.75,S.ja),0,lerp(.35,-.2,S.ja));jaInner.rotation.y=S.ja*Math.PI*3+time*.1}
+      gamosa.visible=S.ga>.38;if(gamosa.visible){const a=out(seg(S.ga,.38,.52)),u=io(seg(S.ga,.44,.86)),E=lerp(-1.2,1.2,u),rr=.045,amp=reduce?0:1;
+        gamosa.position.set(0,L.P?L.hh*.62:L.hh*.76,-L.D);gamosa.scale.setScalar(L.gaS/2.4*(.3+.7*a));gamosa.rotation.set(-.1,lerp(-.25,0,a),L.P?-.07:-.035);
+        const wv=(x0,y0)=>amp*u*(Math.sin(x0*2.3-time*1.5)*.04*clamp((x0+1.2)/2)+Math.sin(y0*6+time*1.05+x0*2)*.012),sag=x0=>-.03*Math.cos(x0*1.3)*u;
+        const P=gGeo.attributes.position,arr=P.array;
+        for(let i=0;i<arr.length;i+=3){const x0=gBase[i],y0=gBase[i+1];
+          if(x0<=E){arr[i]=x0;arr[i+1]=y0+sag(x0);arr[i+2]=wv(x0,y0)}
+          else{const th=(x0-E)/rr;arr[i]=E+rr*Math.sin(th);arr[i+1]=y0+sag(E);arr[i+2]=wv(E,y0)+rr*(1-Math.cos(th))}}
+        P.needsUpdate=true;gGeo.computeVertexNormals();
+        gShadow.visible=u>.03;gShadow.scale.x=(E+1.25)/2.45;gShadow.position.x=(E-1.2)/2+.05;gShadow.material.opacity=.3*a}}
+    if(falling){for(let i=0;i<FN;i++){const p=fl[i],hh=TAN*p.d,hw=hh*camera.aspect;if(!reduce){p.y-=p.vy*dt;p.x+=Math.sin(time*p.f+p.ph)*.08*dt;p.rx+=p.sp*dt;p.rz+=p.sp*.5*dt}
+        if(p.y<-hh*1.12){p.y=hh*1.12;p.x=(R()*2-1)*hw*1.05}
+        dummy.position.set(p.x,p.y,-p.d);dummy.rotation.set(p.rx,p.ry,p.rz);dummy.scale.setScalar(p.s);dummy.updateMatrix();fall.setMatrixAt(i,dummy.matrix)}fall.instanceMatrix.needsUpdate=true}
+    if(!reduce){for(let i=0;i<DN;i++){let y=dpos[i*3+1]+.035*dt;const hh=TAN*-dpos[i*3+2];if(y>hh)y=-hh;dpos[i*3+1]=y}dust.geometry.attributes.position.needsUpdate=true}
+    renderer.render(scene,camera)});
+}
+}
+</script>
+</body>
+</html>

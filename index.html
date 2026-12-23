@@ -7,7 +7,8 @@
 <meta name="claude:search" content="An interactive Assamese wedding e-invitation. A 3D envelope with gamosa borders and a wax seal opens when tapped; the card inside becomes the hero, with hanging 3D Kopou orchids. Scrolling brings in a rotating bell-metal xorai for the wedding, a painted jaapi for the reception and a waving gamosa at the end, with dates, countdown and add-to-calendar buttons. Muted wine, ivory, muga gold and gamosa red; like an animated wedding card website.">
 <meta property="og:title" content="Banamali & Gitanjali · 29–30 January 2027">
 <meta property="og:description" content="You're invited. Tap to open your invitation.">
-<meta property="og:image" content="preview.jpg">
+<meta property="og:image" content="https://lessergod.github.io/banamali/preview.jpg">
+<meta property="og:url" content="https://lessergod.github.io/banamali/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,7 +102,7 @@ main.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
       <div><b id="cd-d">–</b><small>days</small></div><div><b id="cd-h">–</b><small>hours</small></div><div><b id="cd-m">–</b><small>minutes</small></div><div><b id="cd-s">–</b><small>seconds</small></div>
     </div>
     <p class="cap rv">until the wedding day</p>
-    <p class="where0 rv">At home in Pathshala, Nalbari</p>
+    <p class="where0 rv">At home in Pathshala, Bajali</p>
     <div class="cue rv"><span>Scroll</span><i></i></div>
   </div>
 </section>
@@ -135,7 +136,7 @@ main.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
       <h2 class="rv">The wedding</h2>
       <dl class="rv">
         <div><dt>Date</dt><dd>Friday, 29 January 2027</dd></div>
-        <div><dt>Venue</dt><dd>Family residence<span>Pathshala, Nalbari, Assam</span></dd></div>
+        <div><dt>Venue</dt><dd>Family residence<span>Pathshala, Bajali, Assam</span></dd></div>
       </dl>
       <div class="btns rv"><a class="btn solid" id="g-wed" href="#" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" id="o-wed" href="#" target="_blank" rel="noopener">Outlook</a><a class="btn map" href="#" target="_blank" rel="noopener">Directions</a></div>
     </div>
@@ -151,12 +152,39 @@ main.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
       <dl class="rv">
         <div><dt>Date</dt><dd>Saturday, 30 January 2027</dd></div>
         <div><dt>Time</dt><dd>1:00 PM to 9:00 PM</dd></div>
-        <div><dt>Venue</dt><dd>Family residence<span>Pathshala, Nalbari, Assam</span></dd></div>
+        <div><dt>Venue</dt><dd>Family residence<span>Pathshala, Bajali, Assam</span></dd></div>
       </dl>
       <div class="btns rv"><a class="btn solid" id="g-rec" href="#" target="_blank" rel="noopener">Add to Google Calendar</a><a class="btn" id="o-rec" href="#" target="_blank" rel="noopener">Outlook</a><a class="btn map" href="#" target="_blank" rel="noopener">Directions</a></div>
       <p class="small rv">Come any time between 1 and 9. Lunch, dinner, and a lot of tamul-paan.</p>
     </div>
   </article></div>
+</section>
+
+<style>
+.find{padding:14vh 0 16vh;text-align:center}
+.find h2{font-size:clamp(36px,7vw,52px)}
+.find .lead2{color:var(--soft);margin:10px auto 30px;max-width:30em}
+.qrcard{display:inline-grid;gap:16px;justify-items:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 26px 24px;box-shadow:0 20px 50px rgba(90,60,30,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.qrcard .gamosa{width:100%;height:20px;border-radius:2px}
+.qr{width:min(240px,62vw);aspect-ratio:1;display:block;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(134,98,47,.2)}
+.qrcard p{margin:0;color:var(--soft);font-size:15px;max-width:19em}
+.qrcard strong{font:600 21px/1.3 "Cormorant Garamond",serif;color:var(--ink);display:block}
+.find .btns{justify-content:center;margin-top:4px}
+.find .tip{font-size:14px;color:var(--soft);margin:18px 0 0}
+</style>
+<section class="find" id="find">
+  <div class="wrap">
+    <p class="tag rv" style="margin-bottom:6px">Getting there</p>
+    <h2 class="rv">Find the house</h2>
+    <p class="lead2 rv">Scan with your phone's camera and Google Maps opens with directions to the door.</p>
+    <div class="qrcard rv">
+      <span class="gamosa"></span>
+      <svg class="qr" viewBox="-4 -4 45 45" role="img" aria-label="QR code with directions to the family residence in Pathshala" shape-rendering="crispEdges"><rect x="-4" y="-4" width="45" height="45" fill="#fbf8f1"/><path d="M0 0h7v1h-7zM8 0h2v1h-2zM11 0h1v1h-1zM14 0h6v1h-6zM21 0h1v1h-1zM24 0h2v1h-2zM28 0h1v1h-1zM30 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM10 1h4v1h-4zM15 1h2v1h-2zM18 1h1v1h-1zM20 1h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM12 2h2v1h-2zM15 2h2v1h-2zM20 2h2v1h-2zM23 2h4v1h-4zM30 2h1v1h-1zM32 2h3v1h-3zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM19 3h3v1h-3zM24 3h2v1h-2zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h3v1h-3zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM21 4h2v1h-2zM26 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h3v1h-3zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM15 5h4v1h-4zM20 5h4v1h-4zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h7v1h-7zM12 7h3v1h-3zM16 7h1v1h-1zM22 7h1v1h-1zM25 7h1v1h-1zM27 7h2v1h-2zM0 8h1v1h-1zM3 8h7v1h-7zM12 8h5v1h-5zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h2v1h-2zM29 8h1v1h-1zM32 8h1v1h-1zM34 8h3v1h-3zM0 9h2v1h-2zM4 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM20 9h1v1h-1zM23 9h3v1h-3zM27 9h3v1h-3zM32 9h2v1h-2zM35 9h1v1h-1zM1 10h2v1h-2zM6 10h1v1h-1zM8 10h1v1h-1zM12 10h2v1h-2zM17 10h2v1h-2zM21 10h1v1h-1zM23 10h1v1h-1zM27 10h1v1h-1zM30 10h5v1h-5zM36 10h1v1h-1zM4 11h2v1h-2zM8 11h1v1h-1zM10 11h6v1h-6zM17 11h2v1h-2zM22 11h3v1h-3zM28 11h1v1h-1zM31 11h6v1h-6zM0 12h1v1h-1zM3 12h2v1h-2zM6 12h1v1h-1zM8 12h1v1h-1zM10 12h1v1h-1zM14 12h1v1h-1zM19 12h1v1h-1zM23 12h2v1h-2zM28 12h1v1h-1zM30 12h1v1h-1zM33 12h1v1h-1zM36 12h1v1h-1zM0 13h2v1h-2zM3 13h3v1h-3zM8 13h1v1h-1zM13 13h1v1h-1zM15 13h4v1h-4zM20 13h1v1h-1zM22 13h2v1h-2zM25 13h5v1h-5zM32 13h2v1h-2zM1 14h3v1h-3zM5 14h2v1h-2zM8 14h4v1h-4zM15 14h1v1h-1zM17 14h1v1h-1zM19 14h2v1h-2zM22 14h1v1h-1zM25 14h1v1h-1zM27 14h1v1h-1zM30 14h1v1h-1zM32 14h5v1h-5zM0 15h4v1h-4zM7 15h1v1h-1zM9 15h3v1h-3zM13 15h1v1h-1zM17 15h3v1h-3zM22 15h2v1h-2zM27 15h1v1h-1zM31 15h1v1h-1zM33 15h4v1h-4zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h2v1h-2zM8 16h1v1h-1zM11 16h1v1h-1zM15 16h3v1h-3zM19 16h2v1h-2zM25 16h2v1h-2zM28 16h4v1h-4zM34 16h2v1h-2zM1 17h2v1h-2zM4 17h2v1h-2zM7 17h3v1h-3zM11 17h2v1h-2zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM27 17h2v1h-2zM34 17h1v1h-1zM0 18h2v1h-2zM3 18h5v1h-5zM9 18h1v1h-1zM11 18h2v1h-2zM15 18h1v1h-1zM17 18h2v1h-2zM20 18h1v1h-1zM22 18h4v1h-4zM27 18h1v1h-1zM30 18h2v1h-2zM34 18h1v1h-1zM36 18h1v1h-1zM1 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM14 19h1v1h-1zM22 19h4v1h-4zM28 19h2v1h-2zM33 19h1v1h-1zM36 19h1v1h-1zM2 20h1v1h-1zM5 20h2v1h-2zM9 20h1v1h-1zM11 20h1v1h-1zM13 20h6v1h-6zM22 20h1v1h-1zM24 20h1v1h-1zM27 20h6v1h-6zM0 21h2v1h-2zM3 21h1v1h-1zM8 21h2v1h-2zM14 21h2v1h-2zM19 21h9v1h-9zM29 21h1v1h-1zM32 21h1v1h-1zM34 21h1v1h-1zM2 22h1v1h-1zM6 22h2v1h-2zM14 22h2v1h-2zM17 22h2v1h-2zM20 22h2v1h-2zM23 22h1v1h-1zM27 22h2v1h-2zM30 22h2v1h-2zM33 22h1v1h-1zM36 22h1v1h-1zM0 23h4v1h-4zM5 23h1v1h-1zM9 23h1v1h-1zM11 23h3v1h-3zM17 23h1v1h-1zM19 23h1v1h-1zM22 23h2v1h-2zM27 23h1v1h-1zM29 23h1v1h-1zM31 23h6v1h-6zM0 24h1v1h-1zM3 24h1v1h-1zM6 24h4v1h-4zM11 24h1v1h-1zM13 24h7v1h-7zM21 24h2v1h-2zM26 24h2v1h-2zM29 24h3v1h-3zM36 24h1v1h-1zM0 25h2v1h-2zM3 25h1v1h-1zM7 25h1v1h-1zM11 25h2v1h-2zM16 25h2v1h-2zM19 25h3v1h-3zM23 25h2v1h-2zM27 25h1v1h-1zM32 25h2v1h-2zM0 26h2v1h-2zM3 26h7v1h-7zM11 26h1v1h-1zM13 26h2v1h-2zM16 26h1v1h-1zM19 26h2v1h-2zM24 26h1v1h-1zM26 26h5v1h-5zM32 26h5v1h-5zM0 27h1v1h-1zM2 27h1v1h-1zM4 27h1v1h-1zM9 27h2v1h-2zM12 27h4v1h-4zM20 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h2v1h-2zM0 28h1v1h-1zM4 28h6v1h-6zM11 28h3v1h-3zM18 28h1v1h-1zM22 28h1v1h-1zM24 28h2v1h-2zM27 28h8v1h-8zM36 28h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h4v1h-4zM19 29h2v1h-2zM22 29h1v1h-1zM25 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM34 29h1v1h-1zM0 30h7v1h-7zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h5v1h-5zM19 30h1v1h-1zM21 30h3v1h-3zM25 30h2v1h-2zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM36 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM8 31h2v1h-2zM11 31h1v1h-1zM15 31h6v1h-6zM23 31h1v1h-1zM25 31h1v1h-1zM27 31h2v1h-2zM32 31h1v1h-1zM35 31h1v1h-1zM0 32h1v1h-1zM2 32h3v1h-3zM6 32h1v1h-1zM8 32h8v1h-8zM21 32h4v1h-4zM27 32h6v1h-6zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h3v1h-3zM6 33h1v1h-1zM8 33h1v1h-1zM10 33h3v1h-3zM14 33h1v1h-1zM16 33h1v1h-1zM18 33h1v1h-1zM22 33h3v1h-3zM30 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h3v1h-3zM6 34h1v1h-1zM9 34h1v1h-1zM11 34h3v1h-3zM15 34h9v1h-9zM25 34h2v1h-2zM28 34h2v1h-2zM32 34h1v1h-1zM36 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM9 35h2v1h-2zM12 35h2v1h-2zM16 35h2v1h-2zM19 35h2v1h-2zM22 35h3v1h-3zM26 35h2v1h-2zM32 35h5v1h-5zM0 36h7v1h-7zM8 36h2v1h-2zM11 36h1v1h-1zM14 36h3v1h-3zM18 36h1v1h-1zM20 36h1v1h-1zM23 36h2v1h-2zM27 36h3v1h-3zM31 36h1v1h-1zM33 36h1v1h-1zM36 36h1v1h-1z" fill="#3b2e24"/></svg>
+      <div><strong>Family residence</strong><p style="margin-bottom:6px">Pathshala, Bajali, Assam</p><p>Both the wedding and the reception are here.</p></div>
+      <div class="btns"><a class="btn solid map" href="https://www.google.com/maps/dir/?api=1&destination=26.458711,91.212328" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+    <p class="tip rv">Reading this on your phone? Just tap the button.</p>
+  </div>
 </section>
 
 <style>
@@ -177,7 +205,7 @@ main.on{opacity:1;visibility:visible;transition:opacity 1.1s ease}
     <p class="with rv">With the blessings of</p>
     <p class="sig rv">the Das &amp; Kalita families</p>
     <p class="rv">we look forward to celebrating with you.</p>
-    <div class="rows rv"><span>29 &amp; 30 January 2027</span><i></i><span>Pathshala, Nalbari</span></div>
+    <div class="rows rv"><span>29 &amp; 30 January 2027</span><i></i><span>Pathshala, Bajali</span></div>
     <span class="gamosa rv"></span>
     <p class="thanks rv">Your presence is our blessing.</p>
   </div>
@@ -211,8 +239,8 @@ function band(x,X,Y,w,h,step,bg='#f1eadb',red='#a9342e'){x.fillStyle=bg;x.fillRe
 {const[c,x]=cv(184,52);band(x,0,0,184,52,46);document.documentElement.style.setProperty('--gamosa',`url(${c.toDataURL()})`)}
 
 /* ---------- event data and links ---------- */
-const enc=encodeURIComponent,T='Banamali & Gitanjali',LOC=enc('Pathshala, Nalbari, Assam');
-$$('.btn.map').forEach(a=>a.href='https://www.google.com/maps/search/?api=1&query='+LOC);
+const enc=encodeURIComponent,T='Banamali & Gitanjali',LOC=enc('Family residence, Pathshala, Bajali, Assam (26.458711, 91.212328)');
+$$('.btn.map').forEach(a=>a.href='https://www.google.com/maps/dir/?api=1&destination=26.458711,91.212328');
 $('#g-wed').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(T+' · Wedding')}&dates=20270129/20270130&location=${LOC}&details=${enc('At the family residence, Pathshala')}`;
 $('#o-wed').href=`https://outlook.live.com/calendar/0/deeplink/compose?path=/calendar/action/compose&rru=addevent&allday=true&subject=${enc(T+' · Wedding')}&startdt=2027-01-29&enddt=2027-01-30&location=${LOC}`;
 $('#g-rec').href=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${enc(T+' · Reception')}&dates=20270130T073000Z/20270130T153000Z&location=${LOC}&details=${enc('1:00 PM to 9:00 PM at the family residence, Pathshala')}`;
@@ -242,7 +270,7 @@ function reveal(){if(revealed)return;revealed=true;
     gsap.fromTo('.hero .ch',{yPercent:60,opacity:0,filter:'blur(10px)'},{yPercent:0,opacity:1,filter:'blur(0px)',duration:1.5,ease:'expo.out',stagger:.045,delay:.1});
     gsap.fromTo('.hero .rv',{y:26,opacity:0},{y:0,opacity:1,duration:1.2,ease:'power3.out',stagger:.08,delay:.3});
     if(window.Lenis){lenis=new Lenis({lerp:.08,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-    $$('.event, .close').forEach(sec=>gsap.fromTo(sec.querySelectorAll('.rv'),{y:34,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.07,
+    $$('.event, .close, .find').forEach(sec=>gsap.fromTo(sec.querySelectorAll('.rv'),{y:34,opacity:0},{y:0,opacity:1,duration:1,ease:'power3.out',stagger:.07,
       scrollTrigger:{trigger:sec,start:sec.classList.contains('close')?'top 45%':'top 55%',toggleActions:'play none none reverse'}}));
     $$('.ev').forEach(ev=>gsap.fromTo(ev,{clipPath:'inset(0 0 100% 0 round 18px)'},{clipPath:'inset(0 0 0% 0 round 18px)',duration:1.1,ease:'power4.inOut',
       scrollTrigger:{trigger:ev.closest('.event'),start:'top 60%',toggleActions:'play none none reverse'}}));
